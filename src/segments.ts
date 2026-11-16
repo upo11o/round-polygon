@@ -1,17 +1,14 @@
 import { Point, RoundedPoint } from "./types"
+import { cos, PI, sin } from "./utils"
 
-const PI = Math.PI
 
 export const getSegments = (
   points: RoundedPoint[],
   type: "LENGTH" | "AMOUNT",
-  opt: number
+  opt: number,
 ) => (
 
-  points.reduce((
-    segmented: Point[], point
-  ) => {
-
+  points.reduce((segmented: Point[], point) => {
     const
       { x, y, angle: { prev, next }, arc: { x: rx, y: ry, radius }} = point,
       dir = point.angle.dir * -1,
@@ -23,11 +20,12 @@ export const getSegments = (
 
     if (!amount || !unitangle) return segmented.concat({ x, y })
 
-    for (let i = 0; i <= amount; i++)
+    for (let i = 0; i <= amount; i++) {
       vertices.push({
-        x: rx + Math.cos(startangle + unitangle * i) * radius,
-        y: ry + Math.sin(startangle + unitangle * i) * radius,
+        x: rx + cos(startangle + unitangle * i) * radius,
+        y: ry + sin(startangle + unitangle * i) * radius,
       })
+    }
 
     return segmented.concat(vertices)
   }, [])

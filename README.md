@@ -152,6 +152,12 @@ segments.forEach((p) => {
 
 ## Changelog
 
+### v0.7.0
+- fix: `NaN` offset and coordinates for a straight-angle (PI) point with its own "r" when a neighbor consumes their shared edge, which also left the next point unclamped at the full common radius ([#2](https://github.com/upo11o/round-polygon/issues/2))
+- fix: negative radius when a point's own "r" meets an edge already consumed by a neighbor
+- fix: straight-angle and spike points were often misdetected as overlapped points (main angle is now calculated by `atan2` instead of `acos` of rounded lengths), so `angle.main === Math.PI` and `angle.main === 0` checks are now reliable
+- `angle.main`, `offset` and `arc.radius` are no longer rounded to 10 decimals, compare them with a tolerance instead of strict equality (except `Math.PI` and `0` angles, which are exact)
+
 ### v0.6.9
 - update demo page
 

@@ -1,14 +1,14 @@
-declare type Point = {
+type Point = {
     x: number;
     y: number;
 };
-declare type InitPoint = Point & {
+type InitPoint = Point & {
     r?: number;
 };
-declare type RoundedSide = Point & {
+type RoundedSide = Point & {
     length: number;
 };
-declare type Angles = {
+type Angles = {
     main: number;
     prev: number;
     next: number;
@@ -16,12 +16,12 @@ declare type Angles = {
     dir: number;
     vel: number;
 };
-declare type Linked<T> = T & {
+type Linked<T> = T & {
     id: number;
     prev: Linked<T>;
     next: Linked<T>;
 };
-declare type RoundedPoint = Linked<Point & {
+type RoundedPoint = Linked<Point & {
     offset: number;
     angle: Omit<Angles, "vel">;
     in: RoundedSide;
@@ -31,8 +31,8 @@ declare type RoundedPoint = Linked<Point & {
     };
 }>;
 
-declare const getSegments: (points: RoundedPoint[], type: "LENGTH" | "AMOUNT", opt: number) => Point[];
+declare const getSegments: (points: RoundedPoint[], type: "LENGTH" | "AMOUNT", opt: number) => Point[]
 
-declare const roundPolygon: (points: InitPoint[], radius?: number) => RoundedPoint[];
+declare const roundPolygon: (points: InitPoint[], radius?: number) => RoundedPoint[]
 
-export { roundPolygon as default, getSegments, Point, InitPoint, RoundedPoint };
+export { InitPoint, Point, RoundedPoint, roundPolygon as default, getSegments }

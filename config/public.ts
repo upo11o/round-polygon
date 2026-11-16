@@ -7,7 +7,7 @@ import sass from "rollup-plugin-sass"
 import { terser } from "rollup-plugin-terser"
 
 export default defineConfig({
-  external: (id) => id.includes("src/index.ts") || null,
+  external: (id) => id.includes("src/index.ts") || id === "bratik" || id === "simplex-noise" || null,
   input: "src/integration/index.ts",
   output: {
     file: "public/script.js",
@@ -15,7 +15,7 @@ export default defineConfig({
     paths: (id) =>
         id.includes("src/index.ts") ? "../dist/round-polygon.es.js"
       : id === "bratik"             ? "https://unpkg.com/bratik@latest/dist/bratik.min.js"
-      : id === "simplex-noise"      ? "https://unpkg.com/simplex-noise@3.0.1/dist/esm/simplex-noise.js"
+      : id === "simplex-noise"      ? "https://unpkg.com/simplex-noise@4.0.3/dist/esm/simplex-noise.js"
       : "",
   },
   plugins: [
