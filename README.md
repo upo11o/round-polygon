@@ -11,7 +11,7 @@ The algorithm prevents rounding overlaps, so if you pass an oversized radius, it
 
 ![preview](./public/readme-preview.png)
 
-###  [Demo page](https://upo11o.github.io/round-polygon.html)
+###  [Demo page](https://upo11o.github.io/round-polygon-demo)
 <br/>
 
 ## Installation
@@ -21,11 +21,11 @@ by npm:
 npm i round-polygon
 ```
 and then
-```javascript
+```typescript
 import roundPolygon from "round-polygon"
 ```
 or if you don't use npm you can import module from unpkg:
-```javascript
+```typescript
 import roundPolygon from "https://unpkg.com/round-polygon@latest/dist/round-polygon.es.js"
 ```
 or by script tag (with a link to IIFE module, which pollutes global scope with roundPolygon and getSegments functions) in your html page:
@@ -38,7 +38,7 @@ or by script tag (with a link to IIFE module, which pollutes global scope with r
 ### Types
 if you use TypeScript you can also import input type "InitPoint" and output type "RoundedPoint"
 
-```javascript
+```typescript
 import roundPolygon, { InitPoint, RoundedPoint } from "round-polygon"
 
 let polygonToRound: InitPoint[],
@@ -49,7 +49,7 @@ let polygonToRound: InitPoint[],
 ### Input
 roundPolygon function takes two arguments: an array of initial points and a radius
 
-```javascript
+```typescript
 polygonToRound = [
   { x: 100, y:   0 },
   { x:   0, y: 150 },
@@ -63,14 +63,14 @@ radius = 20
 roundedPolygon = roundPolygon(polygonToRound, radius)
 ```
 To set a certain radius for a certain point, just add "r" property to the initial point. The radius passed as the argument to the function won't affect these points. Keep in mind that the algorithm rounds these points with higher priority.
-```javascript
+```typescript
 { x: 100, y: 0, r: 50 }
 ```
 ### Output
 a rounded point is an object with provided properties:
 
-```javascript
-{
+```typescript
+type RoundedPoint = {
   id: number, // index of the current point
   x: number, // x-coordinate of the initial point
   y: number, // y-coordinate of the initial point
@@ -83,22 +83,22 @@ a rounded point is an object with provided properties:
     dir: 1 | -1 // whether clockwise (1) or counter-clockwise (-1) is the main angle direction (from the "prev" to the "next" angle)
   },
   arc: {
-    radius: number, // the rounding radius of the current point (might be less then provided as an argument (caused by rounding overlapping))
     x: number, // x-coordinate of rounding center
     y: number // y-coordinate of rounding center
+    radius: number, // the rounding radius of the current point (might be less then provided as an argument (caused by rounding overlapping))
   },
   in: {
-    length: number, // the length of prev-to-curr-line
     x: number, // x-coordinate where the arc begins laying on prev-to-curr-line
     y: number // y-coordinate where the arc begins laying on prev-to-curr-line
+    length: number, // the length of prev-to-curr-line
   },
   out: {
-    length: number, // the length of next-to-curr-line
     x: number, // x-coordinate where arc ends laying on next-to-curr-line
     y: number // y-coordinate where arc ends laying on next-to-curr-line
+    length: number, // the length of next-to-curr-line
   },
-  prev: {...}, // a getter, returns prev-indexed rounded point
-  next: {...} // a getter, returns next-indexed rounded point
+  readonly prev: RoundedPoint, // a getter, returns prev-indexed rounded point
+  readonly next: RoundedPoint, // a getter, returns next-indexed rounded point
 }
 ```
 ### Segments
@@ -116,7 +116,7 @@ segments = getSegments(roundedPolygon, "LENGTH", 20)
 ### Summary
 so the whole approach to draw a rounded shape using, for example, Canvas API looks like this:
 
-```javascript
+```typescript
 // init
 const
   canvas = document.querySelector("canvas"),
