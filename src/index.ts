@@ -1,4 +1,4 @@
-import { Point, InitPoint, PreRoundedPoint, RoundedPoint } from "./types"
+import { InitPoint, PreRoundedPoint, RoundedPoint } from "./types"
 import { getLength, getAngles, PI, min, max, cos, sin } from "./utils"
 import { getSegments } from "./segments"
 
@@ -276,7 +276,6 @@ export {
   roundPolygon as default,
   getSegments,
 
-  type Point,
   type InitPoint,
   type RoundedPoint,
 }
