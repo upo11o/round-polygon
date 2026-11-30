@@ -22,7 +22,8 @@
     "public": "rollup -c config/public.ts",
     "dev": "rollup -c config/dev.ts -w",
     "build": "rollup -c config/build.ts",
-    "test": "jest"
+    "test": "jest",
+    "tsc": "tsc -p ./tsconfig.json"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^22.0.1",
@@ -46,6 +47,6 @@
     "simplex-noise": "^4.0.0",
     "ts-jest": "^28.0.7",
     "ts-node": "^10.9.1",
-    "typescript": "^4.7.4"
+    "typescript": "^6.0.3"
   }
 }
