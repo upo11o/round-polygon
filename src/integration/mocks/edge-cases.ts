@@ -6,20 +6,20 @@ import { radiusrange, radiusvalue } from "./inputs"
 const
   { height, width } = getcanvas(),
   l = 50,
-  ox = width/2 - l*2,
-  oy = height/2 - l*2,
+  ox = width / 2 - l * 2,
+  oy = height / 2 - l * 2,
   f = 1e-5,
   grey = "#fffa",
   skin = "#7af7",
   highlight = "#4af",
   points: InitPoint[] = [
     // { x: l*2+ox, y: oy },{ x: l*2+ox, y: l*2+oy },{ x: l*4+ox, y: l*2+oy },{ x: l*2+ox, y: l*2+oy },{ x: l*2+ox, y: l*4+oy },{ x: l*2+ox, y: l*2+oy },{ x: ox, y: l*2+oy },{ x: l*2+ox, y: l*2+oy },
-    
+
     // 0 angle
     // { x: l*4+ox, y: oy },{ x: ox, y: oy },{ x: ox, y: l*2+oy },{ x: l*2+ox, y: l*2+oy },{ x: l*2+ox, y: oy },
     // { x: l*3+ox, y: oy },{ x: l*4+ox, y: oy },{ x: l*2+ox, y: oy },{ x: l*2+ox, y: l*2+oy },{ x: ox, y: l*2+oy },{ x: ox, y: oy },
     // { x: l+ox, y: oy },{ x: l*4+ox, y: oy },{ x: l*2+ox, y: oy },{ x: l*2+ox, y: l*2+oy },{ x: ox, y: l*2+oy },{ x: ox, y: oy },
-    { x: ox, y: oy },{ x: l*4+ox, y: oy },{ x: l+ox, y: oy },{ x: l+ox, y: l*2+oy },{ x: l*3+ox, y: l*2+oy },{ x: l*3+ox, y: oy },
+    { x: ox, y: oy }, { x: l * 4 + ox, y: oy }, { x: l + ox, y: oy }, { x: l + ox, y: l * 2 + oy }, { x: l * 3 + ox, y: l * 2 + oy }, { x: l * 3 + ox, y: oy },
 
     // overlaps
     // { x: l*2+ox, y: oy },{ x: ox, y: oy },{ x: ox, y: l*2+oy },{ x: l*2+ox, y: l*2+oy },{ x: l*2+ox, y: oy },
@@ -95,8 +95,8 @@ export function draw() {
     font(14, "monospace")
     settext("center", "middle")
     const { bis } = p.angle,
-          x = p.x - Math.cos(bis) * 24,
-          y = p.y - Math.sin(bis) * 24
+      x = p.x - Math.cos(bis) * 24,
+      y = p.y - Math.sin(bis) * 24
     text(`${i}`, x, y)
   })
 }
